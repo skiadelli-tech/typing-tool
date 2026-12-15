@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Εξασκούμαι στο ελληνικό πληκτρολόγιο</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ΠΛΑΪΝΗ ΜΠΑΡΑ -->
+  <div id="sidebar">
+
+    <!-- Ο τίτλος χρωματίζεται γράμμα γράμμα από το app.js -->
+    <h2 class="app-title" id="app-title">Εξασκούμαι|στο ελληνικό|πληκτρολόγιο</h2>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-label">🏆 Πόντοι</div>
+        <div class="stat-value" id="points">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">🥇 Ρεκόρ</div>
+        <div class="stat-value" id="best">0</div>
+      </div>
+    </div>
+
+    <label>⭐ Επίπεδο: <span id="level-label">1</span></label>
+    <div class="slider-container">
+      <button type="button" class="size-step" id="level-down" tabindex="-1" title="Πιο αργά" aria-label="Πιο αργά">➖</button>
+      <input type="range" id="levelPicker" min="1" max="5" value="1" tabindex="-1">
+      <button type="button" class="size-step" id="level-up" tabindex="-1" title="Πιο γρήγορα" aria-label="Πιο γρήγορα">➕</button>
+    </div>
+    <div class="level-points" id="level-points"></div>
+    <button class="mode-btn" id="btn-auto" tabindex="-1"><span id="auto-check">⬜</span> Αυτόματη αλλαγή επιπέδου</button>
+    <div class="level-points" id="auto-info"></div>
+
+    <label>🔤 Τι θα πέφτει;</label>
+    <div class="mode-buttons">
+      <button class="mode-btn selected" data-mode="1" tabindex="-1">Γράμματα</button>
+      <button class="mode-btn" data-mode="2" tabindex="-1">Γράμματα + αριθμοί</button>
+      <button class="mode-btn" data-mode="3" tabindex="-1">Γράμματα + αριθμοί + σημεία στίξης</button>
+    </div>
+
+    <hr>
+
+    <button class="action-btn" id="btn-pause" tabindex="-1">⏸️ Παύση</button>
+    <button class="action-btn" id="btn-music" tabindex="-1">🔊 Μουσική</button>
+    <button class="action-btn" id="btn-restart" tabindex="-1">🔄 Από την αρχή</button>
+
+    <div class="app-info">
+      © 2026 Μαρία Σκιαδέλλη<br>
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>
+    </div>
+  </div><!-- /sidebar -->
+
+  <!-- ΠΑΙΧΝΙΔΙ -->
+  <div id="game">
+
+    <!-- Πιγκουίνος: εμφανίζεται κάθε φορά από άλλο σημείο -->
+    <div id="penguin">
+      <div id="bubble"></div>
+      <svg viewBox="0 0 100 110" aria-hidden="true">
+        <ellipse cx="14" cy="62" rx="10" ry="26" fill="#333" stroke="#000" stroke-width="3" transform="rotate(20 14 62)"/>
+        <ellipse cx="86" cy="62" rx="10" ry="26" fill="#333" stroke="#000" stroke-width="3" transform="rotate(-20 86 62)"/>
+        <ellipse cx="50" cy="56" rx="38" ry="48" fill="#111" stroke="#000" stroke-width="3"/>
+        <ellipse cx="50" cy="70" rx="26" ry="30" fill="#fff"/>
+        <ellipse cx="38" cy="32" rx="10" ry="12" fill="#fff"/>
+        <ellipse cx="62" cy="32" rx="10" ry="12" fill="#fff"/>
+        <circle cx="40" cy="34" r="5" fill="#000"/>
+        <circle cx="60" cy="34" r="5" fill="#000"/>
+        <circle cx="41.5" cy="32" r="1.6" fill="#fff"/>
+        <circle cx="61.5" cy="32" r="1.6" fill="#fff"/>
+        <path d="M40,46 L60,46 L50,60 Z" fill="#FF6D00" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+        <ellipse cx="36" cy="104" rx="13" ry="5" fill="#FF6D00" stroke="#000" stroke-width="2.5"/>
+        <ellipse cx="64" cy="104" rx="13" ry="5" fill="#FF6D00" stroke="#000" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <!-- Τοπίο: θάμνοι και έδαφος (ο πιγκουίνος κρύβεται πίσω από τους θάμνους) -->
+    <svg id="scenery" viewBox="0 0 480 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,100 L0,40 C10,20 40,10 70,18 C90,0 140,0 160,18 C190,2 240,2 260,20 C290,4 340,6 360,22 C390,8 440,8 480,24 L480,100 Z" fill="#00C853"/>
+    </svg>
+    <div id="ground"></div>
+
+    <!-- Εδώ πέφτουν τα γράμματα -->
+    <div id="letters"></div>
+
+    <!-- Αρχική οθόνη -->
+    <div id="start-screen" class="overlay">
+      <div class="panel">
+        <h1>Πιάσε τα γράμματα!</h1>
+        <p>⌨️ Πάτησε στο πληκτρολόγιο αυτό που πέφτει.</p>
+        <p>👍 Κερδίζεις πόντους για κάθε σωστό πλήκτρο.</p>
+        <p>👎 Χάνεις πόντους για κάθε γράμμα που πέφτει στο έδαφος.</p>
+        <p>⭐ Με το <b>Επίπεδο</b> αλλάζεις πόσο γρήγορα πέφτουν. Όσο πιο γρήγορα, τόσο περισσότεροι πόντοι!</p>
+        <p>🐧 Πρόσεχε τον πιγκουίνο! Δεν ξέρεις από πού θα βγει.</p>
+        <button id="btn-start" class="big-btn" tabindex="-1">▶️ Ξεκινάμε!</button>
+      </div>
+    </div>
+
+    <!-- Παύση -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel">
+        <h1 id="pause-title">⏸️ Παύση</h1>
+        <p id="pause-text">Πάτησε <b>▶️ Συνέχεια</b> για να συνεχίσεις.</p>
+      </div>
+    </div>
+
+  </div><!-- /game -->
+
+</div><!-- /app -->
+
+<script src="app.js"></script>
+</body>
+</html>
