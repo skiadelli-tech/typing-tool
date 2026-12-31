@@ -520,3 +520,22 @@ body {
 @keyframes confettiFall {
   to { transform: translateY(110vh) rotate(720deg); }
 }
+
+/* Μεγαφωνάκι μουσικής, κάτω δεξιά */
+#btn-music {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 8;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid #f0f0f0;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+  font-size: 26px;
+  padding: 0;
+  cursor: pointer;
+}
+
+#btn-music:hover { transform: scale(1.1); }

@@ -572,7 +572,14 @@ function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 // Πληκτρολόγιο
 // ---------------------------------------------------------------
 window.addEventListener('keydown', e => {
-  if (e.code === 'Space') e.preventDefault();          // να μη «πατιούνται» κουμπιά με το Space
+  // Space: ξεκινά το παιχνίδι από την αρχική οθόνη, αλλιώς παύση / συνέχεια
+  if (e.code === 'Space' || e.key === ' ') {
+    e.preventDefault();
+    if (e.repeat) return;
+    if (!$('start-screen').classList.contains('hidden')) startGame();
+    else if (game.running && !game.interlude) togglePause();
+    return;
+  }
   if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
   if (!game.running || game.paused || game.interlude || !game.current || game.current.done) return;
 
@@ -646,8 +653,8 @@ function togglePause(zeroPoints = false) {
   if (game.paused) {
     $('pause-title').textContent = zeroPoints ? '😮 Οι πόντοι σου έγιναν 0!' : '⏸️ Παύση';
     $('pause-text').innerHTML = zeroPoints
-      ? 'Μήπως να δοκιμάσεις ένα πιο αργό επίπεδο;<br>Πάτησε <b>▶️ Συνέχεια</b> για να συνεχίσεις.'
-      : 'Πάτησε <b>▶️ Συνέχεια</b> για να συνεχίσεις.';
+      ? 'Μήπως να δοκιμάσεις ένα πιο αργό επίπεδο;<br>Πάτησε <span class="key">Space</span> ή <b>▶️ Συνέχεια</b> για να συνεχίσεις.'
+      : 'Πάτησε <span class="key">Space</span> ή <b>▶️ Συνέχεια</b> για να συνεχίσεις.';
   } else if (!game.current) {
     setTimeout(spawnLetter, 300);
   }
@@ -658,8 +665,8 @@ function togglePause(zeroPoints = false) {
 
 function toggleMusic() {
   sound.musicOn = !sound.musicOn;
-  $('btn-music').textContent = sound.musicOn ? '🔊 Μουσική' : '🔇 Μουσική';
-  $('btn-music').classList.toggle('off', !sound.musicOn);
+  $('btn-music').textContent = sound.musicOn ? '🔊' : '🔇';
+  $('btn-music').title = sound.musicOn ? 'Κλείσε τη μουσική' : 'Άνοιξε τη μουσική';
   if (sound.musicOn && game.running && !game.paused) sound.startMusic();
   else sound.stopMusic();
 }
