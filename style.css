@@ -187,6 +187,7 @@ body {
 
 .float-score {
   position: absolute;
+  z-index: 7;
   font-size: 44px;
   font-weight: bold;
   transform: translateX(-50%);
@@ -392,4 +393,130 @@ body {
   font-size: 14px;
   text-align: center;
   margin-top: -4px;
+}
+
+/* Σήματα στην πλαϊνή μπάρα */
+#badges {
+  display: flex;
+  justify-content: space-between;
+  background: white;
+  border-radius: 12px;
+  padding: 3px 6px;
+}
+
+.badge {
+  font-size: 26px;
+  filter: grayscale(1);
+  opacity: 0.3;
+  transition: 0.3s;
+}
+
+.badge.earned { filter: none; opacity: 1; animation: badgeIn 0.8s; }
+
+@keyframes badgeIn {
+  0%   { transform: scale(0.3) rotate(-30deg); }
+  60%  { transform: scale(1.6) rotate(15deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.slider-container.locked { opacity: 0.5; pointer-events: none; }
+
+/* Πάνω μπάρα του παιχνιδιού */
+#topbar {
+  position: absolute;
+  top: 10px; left: 12px; right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#topbar.hidden { display: none; }
+
+#level-timer {
+  background: rgba(255,255,255,0.85);
+  border-radius: 14px;
+  padding: 4px 12px;
+  font-size: 18px;
+  color: #5E35B1;
+  font-weight: bold;
+  min-width: 190px;
+}
+
+#timer-bar {
+  height: 8px;
+  background: #E0E0E0;
+  border-radius: 4px;
+  margin-top: 3px;
+  overflow: hidden;
+}
+
+#timer-fill {
+  height: 100%;
+  width: 0%;
+  background: #FFC107;
+  border-radius: 4px;
+}
+
+#hearts {
+  background: rgba(255,255,255,0.85);
+  border-radius: 14px;
+  padding: 2px 10px;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+#hearts .lost { filter: grayscale(1); opacity: 0.35; }
+#hearts .just-lost { animation: heartLost 0.6s; }
+
+@keyframes heartLost {
+  30% { transform: scale(1.6); }
+}
+
+#hearts span { display: inline-block; }
+
+/* Κερδισμένοι πόντοι */
+.float-score .bonus {
+  display: block;
+  font-size: 24px;
+  color: #FF6F00;
+}
+
+/* Μηνύματα */
+.message-panel { text-align: center; min-width: 380px; }
+.message-panel p { text-align: center; }
+#msg-picture { font-size: 90px; line-height: 1.1; }
+#msg-picture svg { width: 150px; }
+#msg-picture.pop { animation: badgeIn 0.9s; }
+#msg-picture.happy svg { animation: dance 0.6s infinite alternate; }
+#msg-badges { font-size: 40px; margin-top: 6px; }
+#msg-badges .badge { font-size: 40px; }
+.big-btn.hidden { display: none; }
+
+@keyframes dance {
+  from { transform: translateY(0) rotate(-8deg); }
+  to   { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* Κομφετί */
+#confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); }
 }

@@ -34,8 +34,10 @@
       <button type="button" class="size-step" id="level-up" tabindex="-1" title="Πιο γρήγορα" aria-label="Πιο γρήγορα">➕</button>
     </div>
     <div class="level-points" id="level-points"></div>
-    <button class="mode-btn" id="btn-auto" tabindex="-1"><span id="auto-check">⬜</span> Αυτόματη αλλαγή επιπέδου</button>
-    <div class="level-points" id="auto-info"></div>
+    <button class="mode-btn selected" id="btn-auto" tabindex="-1"><span id="auto-check">✅</span> Αυτόματη αλλαγή επιπέδου</button>
+
+    <label>🏅 Σήματα</label>
+    <div id="badges"></div>
 
     <label>🔤 Τι θα πέφτει;</label>
     <div class="mode-buttons">
@@ -88,14 +90,26 @@
     <!-- Εδώ πέφτουν τα γράμματα -->
     <div id="letters"></div>
 
+    <!-- Πάνω μπάρα: επίπεδο, χρόνος και καρδιές (μόνο με αυτόματη αλλαγή επιπέδου) -->
+    <div id="topbar">
+      <div id="level-timer">
+        <span id="timer-text"></span>
+        <div id="timer-bar"><div id="timer-fill"></div></div>
+      </div>
+      <div id="hearts"></div>
+    </div>
+
+    <!-- Κομφετί -->
+    <div id="confetti"></div>
+
     <!-- Αρχική οθόνη -->
     <div id="start-screen" class="overlay">
       <div class="panel">
         <h1>Πιάσε τα γράμματα!</h1>
         <p>⌨️ Πάτησε στο πληκτρολόγιο αυτό που πέφτει.</p>
-        <p>👍 Κερδίζεις πόντους για κάθε σωστό πλήκτρο.</p>
-        <p>👎 Χάνεις πόντους για κάθε γράμμα που πέφτει στο έδαφος.</p>
-        <p>⭐ Με το <b>Επίπεδο</b> αλλάζεις πόσο γρήγορα πέφτουν. Όσο πιο γρήγορα, τόσο περισσότεροι πόντοι!</p>
+        <p>⚡ Όσο πιο γρήγορα το πατήσεις, τόσο περισσότερους πόντους κερδίζεις.</p>
+        <p>❤️ Σε κάθε επίπεδο έχεις 5 καρδιές. Κάθε γράμμα που πέφτει στο έδαφος σού παίρνει μία.</p>
+        <p>🏅 Πέρασε όλα τα επίπεδα και μάζεψε όλα τα σήματα!</p>
         <p>🐧 Πρόσεχε τον πιγκουίνο! Δεν ξέρεις από πού θα βγει.</p>
         <button id="btn-start" class="big-btn" tabindex="-1">▶️ Ξεκινάμε!</button>
       </div>
@@ -106,6 +120,17 @@
       <div class="panel">
         <h1 id="pause-title">⏸️ Παύση</h1>
         <p id="pause-text">Πάτησε <b>▶️ Συνέχεια</b> για να συνεχίσεις.</p>
+      </div>
+    </div>
+
+    <!-- Μηνύματα: πέρασες επίπεδο, ξαναπαίζουμε, τέλος παιχνιδιού, νίκη -->
+    <div id="message-screen" class="overlay hidden">
+      <div class="panel message-panel">
+        <div id="msg-picture"></div>
+        <h1 id="msg-title"></h1>
+        <p id="msg-text"></p>
+        <div id="msg-badges"></div>
+        <button id="msg-btn" class="big-btn hidden" tabindex="-1">🔄 Παίξε ξανά</button>
       </div>
     </div>
 
